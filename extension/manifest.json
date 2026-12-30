@@ -1,0 +1,73 @@
+{
+  "manifest_version": 3,
+  "name": "Gyaansetu",
+  "version": "1.0.0",
+  "description": "An accessibility companion that adapts online lessons to every learner.",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "alarms", "activeTab"],
+  "host_permissions": [
+    "https://*.youtube.com/*",
+    "https://*.pw.live/*",
+    "https://*.unacademy.com/*",
+    "http://localhost:5000/*",
+    "http://127.0.0.1:5000/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/fonts/*"],
+      "matches": [
+        "https://*.youtube.com/*",
+        "https://*.pw.live/*",
+        "https://*.unacademy.com/*"
+      ]
+    }
+  ],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "Gyaansetu",
+    "default_popup": "popup/popup.html",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "commands": {
+    "read-screen": {
+      "suggested_key": { "default": "Alt+Shift+H" },
+      "description": "Read the video on screen aloud"
+    },
+    "voice-toggle": {
+      "suggested_key": { "default": "Alt+Shift+G" },
+      "description": "Turn voice commands on or off"
+    },
+    "focus-toggle": {
+      "suggested_key": { "default": "Alt+Shift+F" },
+      "description": "Turn focus mode on or off"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.youtube.com/*",
+        "https://*.pw.live/*",
+        "https://*.unacademy.com/*"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle",
+      "css": ["content/accessibility.css"],
+      "js": [
+        "diagnostics.js",
+        "bionic.js",
+        "content/captureGeometry.js",
+        "content/core.js",
+        "content/adapters/youtube.js",
+        "content/adapters/generic.js",
+        "content/modules/readScreen.js",
+        "content/modules/voice.js",
+        "content/modules/focus.js",
+        "content/modules/controlBar.js",
+        "content/modules/bionic.js",
+        "content/modules/flashes.js",
+        "content/content.js"
+      ]
+    }
+  ]
+}
