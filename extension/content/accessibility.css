@@ -1,0 +1,124 @@
+/* Gyaansetu page-affecting rules are scoped under html[data-aed-*] so nothing changes when features are off. */
+
+/* ---------- High contrast / yellow-on-black ---------- */
+html[data-aed-theme="high-contrast"],
+html[data-aed-theme="yellow-on-black"] { --aed-fg: #ffffff; --aed-bg: #000000; --aed-link: #00e5ff; color-scheme: dark; }
+html[data-aed-theme="yellow-on-black"] { --aed-fg: #ffe600; --aed-link: #ffe600; }
+
+html[data-aed-theme] body { background: var(--aed-bg) !important; color: var(--aed-fg) !important; }
+html[data-aed-theme] :is(p, li, h1, h2, h3, h4, h5, h6, span, label, td, th, dd, dt, strong, em, small):not(.html5-video-player *):not(.aed-ui *) { color: var(--aed-fg) !important; }
+html[data-aed-theme] a:not(.html5-video-player *):not(.aed-ui *) { color: var(--aed-link) !important; text-decoration: underline; }
+
+/* YouTube design tokens and big surfaces */
+html[data-aed-theme] {
+  --yt-spec-base-background: #000;
+  --yt-spec-raised-background: #000;
+  --yt-spec-general-background-a: #000;
+  --yt-spec-general-background-b: #000;
+  --yt-spec-text-primary: var(--aed-fg);
+  --yt-spec-text-secondary: var(--aed-fg);
+  --yt-spec-call-to-action: var(--aed-link);
+  --yt-spec-10-percent-layer: #555;
+}
+html[data-aed-theme] :is(ytd-app, ytd-masthead, #background, ytd-watch-flexy, ytd-comments, ytd-comment-renderer, ytd-watch-metadata, #description, ytd-guide-renderer, tp-yt-app-drawer, #secondary) { background: var(--aed-bg) !important; }
+
+/* ---------- Focus Theatre ---------- */
+/* YouTube. Physics Wallah and Unacademy selectors: add after inspecting their real pages. */
+html[data-aed-focus] :is(#secondary, #comments, ytd-live-chat-frame, #chat, #related, ytd-merch-shelf-renderer, ytd-watch-next-secondary-results-renderer) { display: none !important; }
+html[data-aed-focus] ytd-watch-flexy #primary { max-width: none !important; }
+
+/* ---------- Font scaler (text regions only, to avoid breaking layouts) ---------- */
+html[data-aed-fontscale] :is(#description-inner, ytd-comments, ytd-watch-metadata #title) { zoom: var(--aed-font-scale); }
+
+/* ---------- Reading fonts (Lexend / OpenDyslexic) ---------- */
+html[data-aed-font="lexend"] :is(p, li, h1, h2, h3, h4, h5, h6, span, label, td, th, dd, dt, strong, em, small, a):not(.html5-video-player *):not(.aed-ui *) {
+  font-family: "AED Lexend", system-ui, sans-serif !important;
+}
+html[data-aed-font="opendyslexic"] :is(p, li, h1, h2, h3, h4, h5, h6, span, label, td, th, dd, dt, strong, em, small, a):not(.html5-video-player *):not(.aed-ui *) {
+  font-family: "AED OpenDyslexic", system-ui, sans-serif !important;
+}
+
+/* ---------- Bionic reading ---------- */
+.aed-bionic-host { font: inherit; letter-spacing: inherit; }
+.aed-bionic-bold { font-weight: 700; }
+
+/* ---------- Visual sound flash (single pulse, never a strobe) ---------- */
+.aed-flash {
+  position: fixed; inset: 0; z-index: 2147483644; pointer-events: none;
+  background: rgba(245, 240, 220, 0.28); opacity: 0;
+}
+html[data-aed-theme] .aed-flash { background: rgba(255, 230, 0, 0.18); }
+@media (prefers-reduced-motion: reduce) {
+  .aed-flash, .aed-flash.aed-flash-on { animation: none !important; opacity: 0 !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .aed-flash.aed-flash-on { animation: aed-flash-once 0.65s ease-out 1; }
+}
+@keyframes aed-flash-once {
+  0% { opacity: 0.35; }
+  100% { opacity: 0; }
+}
+
+/* ---------- On-page UI (only exists when created by the extension) ---------- */
+.aed-ui, .aed-ui * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: normal; }
+.aed-ui {
+  --aed-ui-cream: #F5F0DC;
+  --aed-ui-cream-2: #EDE6C9;
+  --aed-ui-sand: #94875F;
+  --aed-ui-ink: #173A2B;
+  --aed-ui-green-700: #1F5A40;
+  --aed-ui-green-800: #1B4332;
+  color: var(--aed-ui-cream);
+}
+.aed-ui button:focus-visible { outline: 3px solid var(--aed-ui-cream) !important; outline-offset: 2px !important; }
+html.aed-capturing :is(.aed-ui, .ytp-caption-window-container, .ytp-chrome-bottom, .ytp-gradient-top, .ytp-gradient-bottom, .ytp-ce-element, .ytp-paid-content-overlay) {
+  visibility: hidden !important;
+}
+
+.aed-live { position: fixed !important; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.aed-toast {
+  position: fixed; left: 16px; bottom: 16px; z-index: 2147483647; max-width: min(420px, calc(100vw - 32px));
+  padding: 12px 16px; background: var(--aed-ui-green-800); color: var(--aed-ui-cream); border: 2px solid var(--aed-ui-sand); border-radius: 12px;
+  font-size: 16px; line-height: 1.4; opacity: 0; transform: translateY(8px); pointer-events: none;
+  transition: opacity .15s ease, transform .15s ease;
+}
+.aed-toast.aed-show { opacity: 1; transform: none; }
+
+.aed-panel {
+  position: fixed; right: 16px; bottom: 16px; z-index: 2147483647; width: min(440px, calc(100vw - 32px)); max-height: 60vh;
+  display: flex; flex-direction: column; gap: 10px; padding: 16px; background: var(--aed-ui-green-800); color: var(--aed-ui-cream);
+  border: 2px solid var(--aed-ui-sand); border-radius: 14px; box-shadow: 0 10px 30px rgba(27, 67, 50, .3);
+}
+.aed-panel h2 { margin: 0; font-size: 17px; font-weight: 700; color: var(--aed-ui-cream); }
+.aed-panel-body { overflow: auto; white-space: pre-wrap; font-size: 18px; line-height: 1.5; }
+.aed-panel-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.aed-panel-capture { border-top: 1px solid var(--aed-ui-sand); padding-top: 8px; }
+.aed-panel-capture summary { min-height: 32px; cursor: pointer; }
+.aed-panel-capture img { display: block; max-width: 100%; max-height: 180px; margin: 8px auto; object-fit: contain; }
+.aed-panel-capture p { margin: 0; font-size: 12px; line-height: 1.4; }
+.aed-panel-actions button, .aed-exit-focus {
+  min-height: 44px; padding: 8px 18px; font-size: 16px; font-weight: 600; cursor: pointer; border-radius: 999px;
+  background: var(--aed-ui-cream); color: var(--aed-ui-green-800); border: 2px solid var(--aed-ui-sand);
+}
+.aed-panel-actions button:hover, .aed-exit-focus:hover { background: var(--aed-ui-cream-2); color: var(--aed-ui-green-800); }
+
+.aed-exit-focus { position: fixed; top: 12px; right: 12px; z-index: 2147483647; }
+
+.aed-bar {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 2147483646; display: flex; gap: 8px;
+  padding: 10px; background: var(--aed-ui-green-800); border: 2px solid var(--aed-ui-sand); border-radius: 18px; max-width: calc(100vw - 16px); flex-wrap: wrap; justify-content: center;
+}
+.aed-bar button {
+  min-width: 56px; min-height: 56px; padding: 0 14px; font-size: 20px; font-weight: 700; cursor: pointer;
+  background: var(--aed-ui-cream); color: var(--aed-ui-green-800); border: 2px solid var(--aed-ui-sand); border-radius: 14px;
+}
+.aed-bar button:hover { background: var(--aed-ui-cream-2); color: var(--aed-ui-green-800); }
+
+.aed-mic {
+  position: fixed; top: 12px; left: 12px; z-index: 2147483647; display: flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 8px 14px; background: var(--aed-ui-green-800); color: var(--aed-ui-cream); border: 2px solid var(--aed-ui-sand); border-radius: 999px; font-size: 15px;
+}
+.aed-dot { width: 10px; height: 10px; border-radius: 50%; background: #9BD3AE; }
+@media (prefers-reduced-motion: no-preference) { .aed-dot { animation: aed-pulse 1.4s ease-in-out infinite; } }
+@keyframes aed-pulse { 50% { opacity: .35; } }
