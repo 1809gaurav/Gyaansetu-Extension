@@ -1,0 +1,10 @@
+Lexend (SIL Open Font License 1.1)
+Copyright 2018 The Lexend Project Authors (https://github.com/googlefonts/lexend)
+Bundled file: lexend-latin-400-normal.woff2 (Fontsource latin 400 subset).
+
+OpenDyslexic (SIL Open Font License 1.1)
+Copyright (c) 2019, Abelardo Gonzalez (https://github.com/antijingoist/opendyslexic)
+Bundled file: opendyslexic-latin-400-normal.woff2 (Fontsource latin 400 subset).
+
+These fonts are self-hosted in the extension. They are not loaded from a CDN at runtime.
+See https://scripts.sil.org/OFL for the full license text.

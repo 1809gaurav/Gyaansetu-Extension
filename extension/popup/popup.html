@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gyaansetu</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Gyaansetu</h1>
+    </header>
+
+    <section id="view-login" aria-labelledby="login-h" hidden>
+      <h2 id="login-h">Connect your account</h2>
+      <p class="muted">Log in to apply the settings you saved on the website.</p>
+      <form id="login-form" novalidate>
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="username" required>
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button id="login-btn" class="primary" type="submit">Log in</button>
+      </form>
+      <p id="login-msg" class="msg" role="alert"></p>
+      <button id="signup-btn" class="link" type="button">Create an account</button>
+    </section>
+
+    <section id="view-account" aria-labelledby="acct-h" hidden>
+      <h2 id="acct-h">Connected</h2>
+      <p id="acct-email" class="strong"></p>
+      <p id="acct-sync" class="muted" aria-live="polite"></p>
+      <div class="row">
+        <button id="sync-btn" type="button">Sync now</button>
+        <button id="dash-btn" type="button">Open dashboard</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="self-test-h">
+      <h2 id="self-test-h">Diagnostics</h2>
+      <button id="self-test-btn" type="button">Run self-test</button>
+      <div id="self-test-results" aria-live="polite" hidden>
+        <ol id="self-test-list"></ol>
+        <p id="self-test-total" class="muted"></p>
+        <button id="self-test-copy" class="link" type="button">Copy results</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="quick-h">
+      <h2 id="quick-h">Quick settings</h2>
+      <label class="toggle"><input id="t-contrast" type="checkbox"><span>High contrast</span></label>
+      <label class="toggle"><input id="t-focus" type="checkbox"><span>Focus mode</span></label>
+      <label class="toggle"><input id="t-bar" type="checkbox"><span>Large control bar</span></label>
+      <label class="toggle"><input id="t-captions" type="checkbox"><span>Auto captions (YouTube, or native video tracks)</span></label>
+      <label class="toggle"><input id="t-bionic" type="checkbox"><span>Bionic reading</span></label>
+      <label class="toggle"><input id="t-flashes" type="checkbox"><span>Visual sound flashes</span></label>
+      <label class="toggle"><input id="t-single-keys" type="checkbox"><span>Single-key shortcuts (F, G, H)</span></label>
+      <label for="font-style">Reading font</label>
+      <select id="font-style">
+        <option value="system">System</option>
+        <option value="lexend">Lexend</option>
+        <option value="opendyslexic">OpenDyslexic</option>
+      </select>
+      <fieldset class="remap-fieldset">
+        <legend>Remap single-key shortcuts</legend>
+        <div class="remap-row"><span>Focus mode</span><button type="button" data-remap="focusToggle">F</button></div>
+        <div class="remap-row"><span>Voice commands</span><button type="button" data-remap="voiceToggle">G</button></div>
+        <div class="remap-row"><span>Read Screen</span><button type="button" data-remap="readScreen">H</button></div>
+        <p id="remap-status" class="muted small" role="status">Choose a button, then press a letter or number. Keys already in use are rejected.</p>
+      </fieldset>
+      <label for="font-scale">Text size in lecture pages: <output id="font-out">100%</output></label>
+      <input id="font-scale" type="range" min="100" max="250" step="25" value="100">
+      <label for="speech-lang">Speech language</label>
+      <select id="speech-lang">
+        <option value="en-IN">English (India)</option>
+        <option value="hi-IN">Hindi</option>
+        <option value="en-US">English (US)</option>
+      </select>
+      <button id="reset-btn" class="link" type="button">Reset to my saved profile</button>
+    </section>
+
+    <section aria-labelledby="keys-h">
+      <h2 id="keys-h">Shortcuts</h2>
+      <ul id="keys" class="keys"></ul>
+      <button id="keys-btn" class="link" type="button">Change shortcuts</button>
+    </section>
+
+    <footer>
+      <button id="logout-btn" class="link" type="button" hidden>Log out</button>
+      <p class="muted small">Works on YouTube, Physics Wallah and Unacademy.</p>
+    </footer>
+  </main>
+  <script src="../config.js"></script>
+  <script src="../diagnostics.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
