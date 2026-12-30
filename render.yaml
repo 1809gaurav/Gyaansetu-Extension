@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: gyaansetu
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: VISION_API_KEY
+        sync: false
+      - key: VISION_MODEL
+        sync: false
