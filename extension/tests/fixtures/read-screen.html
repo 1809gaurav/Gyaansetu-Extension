@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Read Screen capture fixture</title>
+  <style>
+    body { margin: 0; font: 16px sans-serif; }
+    #lesson-video { display: block; width: 640px; height: 480px; object-fit: contain; background: #333; }
+    #caption-overlay { position: absolute; top: 505px; left: 20px; color: red; }
+  </style>
+</head>
+<body>
+  <h1>Large unrelated page title</h1>
+  <p id="description">This page description must not be sent to the reading API.</p>
+  <section id="comments">Comments area: unrelated student discussion.</section>
+  <div id="player"><video id="lesson-video" muted autoplay playsinline></video></div>
+  <div id="caption-overlay">Caption overlay: unrelated subtitles</div>
+  <script>
+    const board = document.createElement('canvas');
+    board.width = 640;
+    board.height = 360;
+    const context = board.getContext('2d');
+    context.fillStyle = '#fff';
+    context.fillRect(0, 0, board.width, board.height);
+    context.fillStyle = '#111';
+    context.font = 'bold 36px sans-serif';
+    context.fillText('x squared plus 2x equals 0', 35, 190);
+    const video = document.getElementById('lesson-video');
+    video.srcObject = board.captureStream(15);
+    video.play();
+  </script>
+</body>
+</html>
