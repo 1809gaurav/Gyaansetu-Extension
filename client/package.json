@@ -1,0 +1,27 @@
+{
+  "name": "gyaansetu-client",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "test": "node --test \"scripts/*.test.js\"",
+    "build:zip": "node scripts/build-extension-zip.js",
+    "test:zip": "node --test scripts/build-extension-zip.test.js",
+    "test:contrast": "node --test scripts/contrast.test.js"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.1",
+    "tailwindcss": "^3.4.17",
+    "vite": "^6.0.7"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
