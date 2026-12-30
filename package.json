@@ -1,0 +1,16 @@
+{
+  "name": "gyaansetu",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "test:extension": "node --test \"extension/tests/*.test.js\"",
+    "test:playwright": "node --test \"extension/tests/*.playwright.test.js\"",
+    "build": "npm ci --prefix server --omit=dev && npm ci --prefix client --include=dev && npm run build:zip --prefix client && npm run build --prefix client",
+    "start": "npm start --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "playwright": "^1.64.1"
+  }
+}

@@ -1,0 +1,12 @@
+**/.env
+**/.env.*
+!**/.env.example
+node_modules/
+**/node_modules/
+client/dist/
+dist/
+client/public/gyaansetu-extension.zip
+client/public/accessible-ed-extension.zip
+coverage/
+*.log
+*.zip
